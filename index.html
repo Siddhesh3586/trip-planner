@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafarDost — Trip Budget &amp; Itinerary Planner | Safar ka plan, jeb ke hisaab se</title>
+<meta name="description" content="SafarDost plans your India trip budget in seconds — destination, din, log aur style chuno, total kharcha, din-wise itinerary, packing checklist aur savings plan ready. Free, mobile-first, sab browser mein save.">
+<meta property="og:title" content="SafarDost — Trip Budget &amp; Itinerary Planner">
+<meta property="og:description" content="Safar ka plan, jeb ke hisaab se. Budget breakdown, day-wise itinerary, packing list aur savings planner — ek hi page pe.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0e3a3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e3a3a'/%3E%3Cpath d='M14 44 L30 18 L40 34 L46 26 L52 44 Z' fill='%23f2b544'/%3E%3Ccircle cx='46' cy='16' r='6' fill='%23e4572e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="SafarDost home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0e3a3a"/><path d="M14 44 L30 18 L40 34 L46 26 L52 44 Z" fill="#f2b544"/><circle cx="46" cy="16" r="6" fill="#e4572e"/></svg></span>
+    <span>Safar<b>Dost</b></span>
+  </a>
+  <div class="top-actions">
+    <button class="ghost-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">🌙</button>
+    <button class="ghost-btn" id="printBtn" type="button">🖨 Print plan</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero reveal">
+    <p class="eyebrow">🧭 Trip budget + itinerary planner</p>
+    <h1>Safar ka plan,<br><em>jeb ke hisaab se.</em></h1>
+    <p class="lede">Jagah chuno, din aur log set karo — total kharcha, din-wise ghoomna-phirna, packing list aur bachat plan, sab ek page pe ready. Koi sign-up nahi, sab tumhare browser mein save hota hai.</p>
+    <div class="hero-stats" aria-label="Quick numbers">
+      <div class="hstat"><b data-count="6">0</b><span>destinations</span></div>
+      <div class="hstat"><b data-count="5">0</b><span>kharcha hisse</span></div>
+      <div class="hstat"><b><span data-count="100">0</span>%</b><span>free &amp; private</span></div>
+    </div>
+  </section>
+
+  <section class="card reveal" aria-labelledby="destTitle">
+    <div class="card-head">
+      <h2 id="destTitle">1 · Kahan jaana hai?</h2>
+      <span class="hint">Tap karke jagah badlo</span>
+    </div>
+    <div class="dest-grid" id="destGrid" role="radiogroup" aria-label="Destination"></div>
+    <p class="note">💡 Rates sample estimates hain (season aur booking time se badalte hain) — planning ke liye best, final booking pe confirm kar lena.</p>
+  </section>
+
+  <section class="grid-2">
+    <div class="card reveal" aria-labelledby="setupTitle">
+      <h2 id="setupTitle">2 · Trip set karo</h2>
+
+      <label class="field-label" for="daysRange">Kitne din? <output id="daysOut" for="daysRange">4 din</output></label>
+      <input type="range" id="daysRange" min="2" max="10" step="1" value="4" aria-label="Trip days">
+      <div class="range-scale"><span>2</span><span>10 din</span></div>
+
+      <span class="field-label" id="peopleLabel">Kitne log?</span>
+      <div class="stepper" role="group" aria-labelledby="peopleLabel">
+        <button type="button" id="peopleMinus" aria-label="Ek log kam">−</button>
+        <b id="peopleOut" aria-live="polite">2 log</b>
+        <button type="button" id="peoplePlus" aria-label="Ek log zyada">+</button>
+      </div>
+
+      <span class="field-label" id="styleLabel">Style kaisa?</span>
+      <div class="segmented" role="radiogroup" aria-labelledby="styleLabel" id="styleSeg">
+        <button type="button" role="radio" aria-checked="false" data-style="budget">🎒 Budget</button>
+        <button type="button" role="radio" aria-checked="true" data-style="comfort" class="active">😌 Comfort</button>
+        <button type="button" role="radio" aria-checked="false" data-style="premium">👑 Premium</button>
+      </div>
+
+      <label class="field-label" for="startDate">Kab nikalna hai?</label>
+      <input type="date" id="startDate">
+      <p class="date-line" id="dateLine" aria-live="polite"></p>
+
+      <label class="field-label" for="budgetInput">Tumhara budget (₹, poori trip)</label>
+      <input type="number" id="budgetInput" min="0" step="1000" value="40000" inputmode="numeric">
+    </div>
+
+    <div class="card total-card reveal" aria-labelledby="totalTitle">
+      <h2 id="totalTitle">Total andaaz</h2>
+      <p class="total-amount" id="totalAmount" aria-live="polite">₹0</p>
+      <p class="total-sub" id="totalSub"></p>
+      <div class="budget-meter" aria-hidden="true"><div class="budget-fill" id="budgetFill"></div></div>
+      <p class="budget-verdict" id="budgetVerdict" aria-live="polite"></p>
+      <div class="breakdown" id="breakdown"></div>
+      <div class="total-actions">
+        <button class="primary-btn" id="saveBtn" type="button">💾 Trip save karo</button>
+        <button class="ghost-btn light" id="copyBtn" type="button">📋 Summary copy</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card reveal" aria-labelledby="saveTitle">
+    <div class="card-head">
+      <h2 id="saveTitle">3 · Bachat plan</h2>
+      <span class="hint">Trip se pehle paisa jama karo</span>
+    </div>
+    <label class="field-label" for="monthsRange">Kitne mahine mein jama karna hai? <output id="monthsOut" for="monthsRange">4 mahine</output></label>
+    <input type="range" id="monthsRange" min="1" max="12" step="1" value="4" aria-label="Savings months">
+    <div class="save-grid">
+      <div class="save-box"><span>Har mahina</span><b id="saveMonth">₹0</b></div>
+      <div class="save-box"><span>Har hafta</span><b id="saveWeek">₹0</b></div>
+      <div class="save-box"><span>Roz ka</span><b id="saveDay">₹0</b></div>
+    </div>
+    <p class="note" id="saveTip"></p>
+  </section>
+
+  <section class="card reveal" aria-labelledby="itinTitle">
+    <div class="card-head">
+      <h2 id="itinTitle">4 · Din-wise plan</h2>
+      <span class="hint" id="itinHint"></span>
+    </div>
+    <div class="itin" id="itinList"></div>
+    <form class="add-form" id="addForm">
+      <h3>Apna plan jodo</h3>
+      <div class="add-row">
+        <label class="sr-only" for="addDay">Din</label>
+        <select id="addDay" aria-label="Din chuno"></select>
+        <label class="sr-only" for="addText">Activity</label>
+        <input type="text" id="addText" placeholder="e.g. Sunset cruise, dost ke ghar dinner…" maxlength="80" required>
+        <label class="sr-only" for="addCost">Kharcha rupees mein</label>
+        <input type="number" id="addCost" placeholder="₹ kharcha" min="0" step="50" inputmode="numeric">
+        <button class="primary-btn small" type="submit">+ Jodo</button>
+      </div>
+      <p class="note">Joda hua kharcha total mein apne aap jud jaayega.</p>
+    </form>
+  </section>
+
+  <section class="grid-2">
+    <div class="card reveal" aria-labelledby="packTitle">
+      <div class="card-head">
+        <h2 id="packTitle">5 · Packing list</h2>
+        <span class="hint" id="packHint"></span>
+      </div>
+      <div class="pack-meter" aria-hidden="true"><div class="pack-fill" id="packFill"></div></div>
+      <ul class="pack-list" id="packList"></ul>
+      <form class="pack-add" id="packForm">
+        <label class="sr-only" for="packInput">Naya item</label>
+        <input type="text" id="packInput" placeholder="Aur kuch yaad aaya? Likho…" maxlength="50">
+        <button class="ghost-btn" type="submit">+ Jodo</button>
+      </form>
+      <button class="link-btn" id="packReset" type="button">List reset karo</button>
+    </div>
+
+    <div class="card reveal" aria-labelledby="savedTitle">
+      <div class="card-head">
+        <h2 id="savedTitle">Saved trips</h2>
+        <span class="hint">Isi browser mein</span>
+      </div>
+      <div id="savedList"></div>
+      <div class="empty" id="savedEmpty">
+        <span aria-hidden="true">🧳</span>
+        <p>Abhi koi trip save nahi hai.<br>Upar plan banao aur “Trip save karo” dabao — yahan aa jaayega.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot reveal">
+    <p>SafarDost · Sample estimates ke saath planning tool — booking se pehle rates confirm karna. Data sirf tumhare browser mein rehta hai.</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>
