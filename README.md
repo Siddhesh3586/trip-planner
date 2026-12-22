@@ -1,4 +1,4 @@
-# SafarDost — Trip Budget & Itinerary Planner
+# TripBudget — Trip Budget & Itinerary Planner
 
 "Safar ka plan, jeb ke hisaab se." Plan an India trip in seconds: pick a
 destination (Goa, Manali, Jaipur, Kerala, Rishikesh, Udaipur), set days,

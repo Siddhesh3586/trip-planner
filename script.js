@@ -440,7 +440,7 @@
       var d = dest();
       var r = compute(d, state.days, state.people, state.style, state.custom);
       var lines = [
-        "🧳 SafarDost plan — " + d.emoji + " " + d.name,
+        "🧳 TripBudget plan — " + d.emoji + " " + d.name,
         state.days + " din · " + state.people + " log · " + STYLES[state.style].label + " style" +
           (state.start ? " · " + fmtDate(state.start) + " se" : ""),
         "Total andaaz: " + inr(r.total) + " (" + inr(r.perPerson) + " per banda)"
